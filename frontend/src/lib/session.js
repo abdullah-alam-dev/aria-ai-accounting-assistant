@@ -1,7 +1,7 @@
 // Signed-in session helpers (token + company profile in localStorage).
 
 // Where signed-in users land: the Aria assistant
-export const HOME_PATH = '/';
+export const HOME_PATH = '/chat';
 
 export const saveSession = ({ token, user }) => {
   localStorage.setItem('auth_token', token);
