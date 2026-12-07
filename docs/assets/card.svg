@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" role="img" aria-label="Aria — live demo">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0f15"/><stop offset="1" stop-color="#0e1822"/></linearGradient>
+<radialGradient id="gl" cx="0.08" cy="0.1" r="0.7"><stop offset="0" stop-color="#fbbf24" stop-opacity="0.20"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24" stop-opacity="0.75"/><stop offset="0.45" stop-color="#1f2d3a"/><stop offset="1" stop-color="#1f2d3a"/></linearGradient>
+<style>
+.s{font-family:'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif} .m{font-family:'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace} text{white-space:pre}
+.f{opacity:0;animation:in .6s ease-out forwards}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.p{animation:p 2s ease-in-out infinite} @keyframes p{0%,100%{opacity:.45}50%{opacity:1}}
+.flow{stroke-dasharray:7 9;animation:flow 1.1s linear infinite} @keyframes flow{to{stroke-dashoffset:-16}}
+</style>
+</defs>
+<rect width="1200" height="390" rx="20" fill="url(#bg)"/><rect width="1200" height="390" rx="20" fill="url(#gl)"/>
+<rect x="1" y="1" width="1198" height="388" rx="19" fill="none" stroke="url(#bd)" stroke-width="2"/>
+<g class="s">
+<g class="f"><rect x="40" y="38" width="58" height="58" rx="16" fill="#fbbf24" fill-opacity="0.14" stroke="#fbbf24" stroke-opacity="0.5"/><text x="69" y="77" text-anchor="middle" font-size="28">💬</text></g>
+<text x="118" y="62" font-size="13" font-weight="700" letter-spacing="2.2" fill="#fbbf24" class="f" style="animation-delay:.1s">AI ACCOUNTING ASSISTANT · ENGLISH · ROMAN URDU · اردو</text>
+<text x="117" y="96" font-size="34" font-weight="800" fill="#f0f6fc" class="f" style="animation-delay:.15s">Aria</text>
+<g class="f" style="animation-delay:.2s"><rect x="958" y="40" width="202" height="42" rx="21" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.8"/><circle cx="984" cy="61" r="6" fill="#4ade80" class="p"/><text x="1072" y="67" text-anchor="middle" font-size="16" font-weight="700" fill="#fbbf24" letter-spacing="1">LIVE DEMO  ↗</text></g>
+<text x="42" y="140" font-size="17.5" fill="#a8b6c4" class="f" style="animation-delay:0.25s">Ask your books anything and get the <tspan fill='#f0f6fc' font-weight='600'>real number</tspan> — computed from a live double-entry ledger through</text>
+<text x="42" y="165" font-size="17.5" fill="#a8b6c4" class="f" style="animation-delay:0.30s">read-only tools, explained with RAG over a help-center knowledge base, streamed token by token.</text>
+<g class="f" style="animation-delay:0.40s"><rect x="40" y="198" width="360" height="104" rx="14" fill="#ffffff" fill-opacity="0.025" stroke="#223243"/><text x="62" y="252" font-size="38" font-weight="800" fill="#fbbf24">43/43</text><text x="62" y="275" font-size="13.5" fill="#c9d5e0" font-weight="600">retrieval accuracy</text><text x="62" y="292" font-size="12.5" fill="#7d8fa1">EN · Roman Urdu · Urdu, top-3</text></g>
+<g class="f" style="animation-delay:0.52s"><rect x="420" y="198" width="360" height="104" rx="14" fill="#ffffff" fill-opacity="0.025" stroke="#223243"/><text x="442" y="252" font-size="38" font-weight="800" fill="#fbbf24">13</text><text x="442" y="275" font-size="13.5" fill="#c9d5e0" font-weight="600">read-only ledger tools</text><text x="442" y="292" font-size="12.5" fill="#7d8fa1">figures match the books</text></g>
+<g class="f" style="animation-delay:0.64s"><rect x="800" y="198" width="360" height="104" rx="14" fill="#ffffff" fill-opacity="0.025" stroke="#223243"/><text x="822" y="252" font-size="38" font-weight="800" fill="#fbbf24">129</text><text x="822" y="275" font-size="13.5" fill="#c9d5e0" font-weight="600">unit tests + CI</text><text x="822" y="292" font-size="12.5" fill="#7d8fa1">32-check API smoke suite</text></g>
+<g class="f" style="animation-delay:.8s"><rect x="40" y="326" width="71" height="28" rx="14" fill="#13202c" stroke="#2a3b4b"/><text x="76" y="345" text-anchor="middle" font-size="13" fill="#9fb0c0" class="m">Node.js</text><rect x="121" y="326" width="71" height="28" rx="14" fill="#13202c" stroke="#2a3b4b"/><text x="157" y="345" text-anchor="middle" font-size="13" fill="#9fb0c0" class="m">Express</text><rect x="202" y="326" width="94" height="28" rx="14" fill="#13202c" stroke="#2a3b4b"/><text x="249" y="345" text-anchor="middle" font-size="13" fill="#9fb0c0" class="m">PostgreSQL</text><rect x="306" y="326" width="56" height="28" rx="14" fill="#13202c" stroke="#2a3b4b"/><text x="334" y="345" text-anchor="middle" font-size="13" fill="#9fb0c0" class="m">React</text><rect x="372" y="326" width="64" height="28" rx="14" fill="#13202c" stroke="#2a3b4b"/><text x="404" y="345" text-anchor="middle" font-size="13" fill="#9fb0c0" class="m">Gemini</text><rect x="446" y="326" width="94" height="28" rx="14" fill="#13202c" stroke="#2a3b4b"/><text x="493" y="345" text-anchor="middle" font-size="13" fill="#9fb0c0" class="m">RAG · BM25</text><rect x="550" y="326" width="117" height="28" rx="14" fill="#13202c" stroke="#2a3b4b"/><text x="608" y="345" text-anchor="middle" font-size="13" fill="#9fb0c0" class="m">SSE streaming</text></g>
+</g>
+</svg>
