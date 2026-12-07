@@ -17,7 +17,22 @@ import { buildSystemPrompt } from '../services/aria/prompt.js';
 import * as store from '../services/aria/conversationStore.js';
 
 const MAX_MESSAGE_LENGTH = 4000;
-const HISTORY_MESSAGES = 30;
+const HISTORY_MESSAGES = 20; // earlier messages sent to the model per turn
+const TITLE_TIMEOUT_MS = 15_000;
+
+// Writes a short conversation title for the first message. Runs in parallel
+// with the answer, so it never delays it.
+const generateTitle = (message, signal) =>
+  generateText({
+    systemInstruction: 'You name chat conversations. Reply with a short title only.',
+    prompt:
+      'Write a 2 to 6 word title naming the TOPIC of the message below, in the same language and script as the message ' +
+      '(English, Roman Urdu or Urdu script). Do not repeat the message, do not answer it, no quotes, no question mark.\n' +
+      'Examples: "Which invoices are overdue?" -> Overdue invoices; "pichle mahine ka profit kitna tha" -> Pichle mahine ka profit; ' +
+      '"میں اپنے کسٹمر کو پیمنٹ ریمائنڈر کیسے بھیجوں؟" -> کسٹمر کو پیمنٹ ریمائنڈر\n\n' +
+      `Message: ${message.slice(0, 500)}`,
+    signal: AbortSignal.any([signal, AbortSignal.timeout(TITLE_TIMEOUT_MS)]),
+  }).catch(() => null);
 const RATE_LIMIT_PER_MINUTE = Number(process.env.ARIA_RATE_LIMIT_PER_MINUTE) || 20;
 
 let tablesReady = false;
@@ -119,9 +134,16 @@ const toGeminiContents = (messages) => {
   return contents;
 };
 
-const cleanTitle = (raw, fallbackText) => {
-  let title = String(raw || '').split('\n')[0].replace(/^["'*#\s]+|["'*.\s]+$/g, '').trim();
-  if (!title) title = String(fallbackText || '').trim().replace(/\s+/g, ' ');
+const stripTitle = (text) =>
+  String(text || '').split('\n')[0].replace(/^["'*#«»\s]+|["'*.?!؟۔،,:«»\s]+$/gu, '').replace(/\s+/g, ' ').trim();
+const comparable = (text) => stripTitle(text).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
+// A generated title, or (if generation failed or just echoed the question) the
+// question itself, shortened and without its question mark.
+export const cleanTitle = (raw, fallbackText) => {
+  let title = stripTitle(raw);
+  const echoed = title && comparable(title) === comparable(fallbackText);
+  if (!title || echoed) title = stripTitle(fallbackText);
   if (title.length > 60) title = `${title.slice(0, 57).trimEnd()}…`;
   return title || store.DEFAULT_TITLE;
 };
@@ -254,6 +276,7 @@ export const chat = async (req, res) => {
     'X-Accel-Buffering': 'no',
   });
   res.flushHeaders();
+  res.socket?.setNoDelay(true); // send each token at once (no Nagle batching)
 
   const abort = new AbortController();
   let clientGone = false;
@@ -274,6 +297,8 @@ export const chat = async (req, res) => {
   let answerSaved = false;
 
   try {
+    const needsTitle = conversation.title === store.DEFAULT_TITLE && !history.some((m) => m.role === 'assistant');
+    const titlePromise = needsTitle && isGeminiConfigured() ? generateTitle(message, abort.signal) : null;
     await store.addMessage(conversation.id, 'user', message);
     send('meta', { conversation_id: conversation.id, title: conversation.title, is_new: !requestedId });
 
@@ -310,17 +335,9 @@ export const chat = async (req, res) => {
     });
     answerSaved = true;
 
-    if (conversation.title === store.DEFAULT_TITLE && !history.some((m) => m.role === 'assistant')) {
+    if (needsTitle) {
       try {
-        const generated = await generateText({
-          systemInstruction: 'You write very short titles for chat conversations.',
-          prompt:
-            'Write a title of at most 6 words for a conversation that starts with the message below. ' +
-            'Use the same language and script as the message. Reply with the title only, no quotes or punctuation at the end.\n\n' +
-            `Message: ${message.slice(0, 500)}`,
-          signal: AbortSignal.any([abort.signal, AbortSignal.timeout(8000)]),
-        });
-        const title = cleanTitle(generated, message);
+        const title = cleanTitle(await titlePromise, message);
         await store.renameConversation(user.id, conversation.id, title);
         send('title', { conversation_id: conversation.id, title });
       } catch (titleError) {

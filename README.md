@@ -182,7 +182,7 @@ FlowBooks users can sign in to Aria directly.
 | `ARIA_FIRST_CHUNK_TIMEOUT_MS` · `ARIA_MAX_WAIT_FOR_MODEL_MS` | Stall timeout (default `20000`) · longest wait when all models are busy (default `30000`) |
 | `DEMO_LOGIN` · `DEMO_TTL_HOURS` | `false` disables the one-click demo · demo lifetime in hours (default `24`) |
 | `ARIA_DEBUG` | `1` logs model timings and tool calls |
-| `CORS_ORIGIN` | Extra allowed website origins, comma-separated |
+| `CORS_ORIGIN` | Other website origins allowed to call the API, comma-separated (default none: same origin only; no credentials) |
 | `VITE_BASE_URL` (frontend) | API base URL |
 
 </details>
@@ -190,10 +190,15 @@ FlowBooks users can sign in to Aria directly.
 ## Tests
 
 ```bash
-cd backend && npm test        # 113 unit tests: agent cascade, stall, language, tools, RAG retrieval eval, posting maths
-cd backend && npm run smoke   # 28 end-to-end checks against a running server + database (no AI calls)
+cd backend && npm test        # 129 unit tests: agent cascade, stall, language, tools, RAG retrieval eval, security hardening, posting maths
+cd backend && npm run smoke   # 32 end-to-end checks against a running server + database (no AI calls)
 cd frontend && npm run lint && npm run build
 ```
+
+Security: sign-in is throttled per IP and e-mail (5 failures in 15 minutes give
+429 without locking the account out elsewhere), sign-out revokes the token
+(`aria_revoked_tokens`), responses carry a CSP and other security headers, and
+malformed input gets clean JSON 400/413 errors instead of stack traces.
 
 GitHub Actions runs the backend tests and the frontend lint and build on every push.
 See [backend/TESTING.md](backend/TESTING.md) for coverage and the latest live run.
