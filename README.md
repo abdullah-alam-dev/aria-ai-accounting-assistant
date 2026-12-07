@@ -1,3 +1,7 @@
+<p align="center"><a href="https://abdullah-code-causa-ai.hf.space/aria"><img src="docs/assets/card.svg" width="100%" alt="Aria — open the live demo"/></a></p>
+
+<p align="center"><a href="https://abdullah-code-causa-ai.hf.space/aria"><img src="https://img.shields.io/badge/%E2%96%B6_Try_Aria_live_%E2%80%94_one--click_demo_company,_no_sign--up-1d6b5a?style=for-the-badge&logoColor=white" alt="Open the live demo"/></a></p>
+
 <div align="center">
 
 # Aria — AI accounting assistant
