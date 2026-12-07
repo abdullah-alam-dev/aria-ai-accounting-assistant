@@ -1,62 +1,14 @@
-import express from 'express';
+// Startup: connect to PostgreSQL, create any missing tables, then listen.
 import dotenv from 'dotenv';
-import morgan from 'morgan';
-import cors from 'cors';
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
-
-// Database
-import sequelize from './config/postgres.js';
-
-// Environment variables
 dotenv.config();
 
-// Initialize express app
-const app = express();
-
-// Middlewares
-app.use(morgan('dev'));
-app.use(express.json());
-// Allowed website origins: local dev, plus the deployed frontend (CORS_ORIGIN list and/or FRONTEND_HOST).
-const allowedOrigins = [
-  'http://localhost:5173',
-  ...(process.env.CORS_ORIGIN || '').split(',').map((o) => o.trim()).filter(Boolean),
-  ...(process.env.FRONTEND_HOST ? [`https://${process.env.FRONTEND_HOST}`] : []),
-];
-app.use(cors({ origin: allowedOrigins, credentials: true }));
-
-// Routes: sign-in (incl. the one-click demo) and Aria
-import userRoutes from './routes/userRoutes.js';
-import ariaRoutes from './routes/ariaRoutes.js';
+import sequelize from './config/postgres.js';
+import { createApp } from './app.js';
 import { initAria } from './controllers/ariaController.js';
+import { ensureRevocationTable } from './services/tokenRevocation.js';
 
-app.use('/api/v1/users', userRoutes);
-app.use('/api/v1/aria', ariaRoutes);
-// Unknown API routes get a JSON 404 (not the website)
-app.use('/api', (req, res) => {
-  res.status(404).json({ success: false, error: 'Not found' });
-});
+const app = createApp();
 
-// Website: when the frontend has been built (frontend/dist), serve it from this same server so the browser talks to the API on
-// the same origin; any other GET falls back to index.html for client routing.
-const websiteDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../frontend/dist');
-if (fs.existsSync(path.join(websiteDir, 'index.html'))) {
-  app.use(express.static(websiteDir));
-  app.use((req, res, next) => {
-    if (req.method !== 'GET') return next();
-    res.sendFile(path.join(websiteDir, 'index.html'));
-  });
-} else {
-  // Root endpoint (API only)
-  app.get('/', (req, res) => {
-    res.send('Aria API is running');
-  });
-}
-
-// ----------------------------
-//  Server + Database Startup
-// ----------------------------
 (async () => {
   try {
     // Login tokens cannot be signed without a secret (register/login would fail)
@@ -85,6 +37,7 @@ if (fs.existsSync(path.join(websiteDir, 'index.html'))) {
 
     // Prepare Aria (knowledge base + conversation tables)
     await initAria();
+    await ensureRevocationTable();
 
     // Start the server
     const PORT = process.env.PORT || 8080;

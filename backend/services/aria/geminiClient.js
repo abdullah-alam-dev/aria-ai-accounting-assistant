@@ -69,12 +69,26 @@ const availableModels = () => {
 // ---------------------------------------------------------------------------
 // HTTP
 // ---------------------------------------------------------------------------
-const thinkingConfigFor = (model) => {
-  if (/-lite/.test(model)) return undefined;
-  if (/^gemini-([3-9]|\d{2,})/.test(model)) return { thinkingLevel: 'low' };
-  if (/^gemini-2\.5-flash/.test(model)) return { thinkingBudget: 1024 };
-  return undefined;
+// Thinking makes answers slower without making tool use or figures more accurate
+// here (every number comes from a tool), so each model uses the least thinking it
+// accepts. If a model rejects a setting with a 400, the next, more permissive
+// setting is used for that model from then on.
+const THINKING_LADDERS = [
+  [/^gemini-([3-9]|\d{2,})/, [{ thinkingLevel: 'minimal' }, { thinkingLevel: 'low' }, undefined]],
+  [/^gemini-2\.5-flash(?!-lite)/, [{ thinkingBudget: 0 }, undefined]],
+];
+const thinkingStep = new Map(); // model -> index into its ladder
+const thinkingLadder = (model) => THINKING_LADDERS.find(([pattern]) => pattern.test(model))?.[1] ?? [undefined];
+export const thinkingConfigFor = (model) => thinkingLadder(model)[thinkingStep.get(model) || 0];
+/** After a 400 about thinking: move the model to its next setting. False if there is none left. */
+export const relaxThinking = (model) => {
+  const next = (thinkingStep.get(model) || 0) + 1;
+  if (next >= thinkingLadder(model).length) return false;
+  thinkingStep.set(model, next);
+  console.warn(`[Aria] ${model} rejected the thinking setting; using ${JSON.stringify(thinkingConfigFor(model) ?? 'default')}`);
+  return true;
 };
+const isThinkingRejection = (error) => error instanceof GeminiError && error.status === 400 && /thinking/i.test(error.message);
 
 const parseRetryDelay = (body) => {
   const info = body?.error?.details?.find((d) => String(d['@type']).endsWith('RetryInfo'));
@@ -261,7 +275,7 @@ export const runAgent = async ({
   let models = availableModels();
   let waitedForModel = false;
   let modelIndex = 0;
-  let useThinking = true;
+  const useThinking = true;
   let working = [...contents];
   const exchanges = []; // every tool call and its result, for carrying over to another model
   const toolCalls = [];
@@ -286,10 +300,7 @@ export const runAgent = async ({
         break;
       } catch (error) {
         if (outerSignal.aborted || !(error instanceof GeminiError) || attempt >= 6) throw error;
-        if (error.status === 400 && useThinking && /thinking/i.test(error.message)) {
-          useThinking = false; // this model does not accept the thinking setting
-          continue;
-        }
+        if (isThinkingRejection(error) && relaxThinking(model)) continue;
         if (!error.retryable) throw error;
         const canSwitch = modelIndex < models.length - 1;
 
@@ -365,9 +376,7 @@ export const generateText = async ({ prompt, systemInstruction, maxOutputTokens 
     try {
       const body = buildBody(model, {
         systemInstruction, contents: [{ role: 'user', parts: [{ text: prompt }] }], maxOutputTokens,
-      }, false);
-      if (/^gemini-2\.5-flash(?!-lite)/.test(model)) body.generationConfig.thinkingConfig = { thinkingBudget: 0 };
-      else if (!/-lite/.test(model) && /^gemini-([3-9]|\d{2,})/.test(model)) body.generationConfig.thinkingConfig = { thinkingLevel: 'low' };
+      }, true);
       const response = await postToGemini(model, 'generateContent', body, signal ?? new AbortController().signal);
       const data = await response.json();
       const out = (data.candidates?.[0]?.content?.parts ?? [])
@@ -378,6 +387,7 @@ export const generateText = async ({ prompt, systemInstruction, maxOutputTokens 
       if (out) return out;
     } catch (error) {
       if (signal?.aborted) return null;
+      if (isThinkingRejection(error)) relaxThinking(model);
       if (error instanceof GeminiError && error.status === 429) coolDown(model, error.retryAfterMs ?? 60_000);
       console.warn(`[Aria] title generation with ${model} failed: ${error.message.slice(0, 120)}`);
     }
