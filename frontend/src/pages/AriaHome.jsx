@@ -2,7 +2,7 @@ import React from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { LogOut, Sparkles } from 'lucide-react';
 import AriaPage from './AriaPage';
-import { clearSession, getStoredUser, isSignedIn } from '@/lib/session';
+import { getStoredUser, isSignedIn, signOut as endSession } from '@/lib/session';
 
 /** The app's home after sign-in: Aria, full screen, with a slim top bar. */
 export default function AriaHome() {
@@ -12,7 +12,7 @@ export default function AriaHome() {
   const user = getStoredUser();
   const isDemo = user.is_demo || /@demo\.flowbooks\.example\.com$/.test(user.email || '');
   const signOut = () => {
-    clearSession();
+    endSession();
     navigate('/login', { replace: true });
   };
 
