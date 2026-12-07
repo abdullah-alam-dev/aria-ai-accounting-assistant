@@ -22,3 +22,13 @@ export const getStoredUser = () => {
 };
 
 export const isSignedIn = () => Boolean(localStorage.getItem('auth_token'));
+
+// Signs out on the server too (the token stops working at once), then locally.
+// The local sign-out never waits for the network.
+export const signOut = () => {
+  const token = localStorage.getItem('auth_token');
+  clearSession();
+  if (!token) return;
+  const base = String(import.meta.env.VITE_BASE_URL || '').trim().replace(/\/$/, '');
+  fetch(`${base}/users/logout`, { method: 'POST', headers: { Authorization: `Bearer ${token}` }, keepalive: true }).catch(() => {});
+};

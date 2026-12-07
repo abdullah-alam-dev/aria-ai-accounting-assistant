@@ -33,7 +33,7 @@ An account cannot be deleted while it has transactions or subaccounts: you will 
 Keywords: delete account, remove account, deactivate, inactive account, account khatam karna, account delete, اکاؤنٹ ختم, حذف کریں
 
 ## How to add a customer
-Customers are added through the FlowBooks Online API (POST /api/v1/customers); the Customers screen is still being built.
+You (the user) add customers in FlowBooks Online, currently through its API (POST /api/v1/customers) because its Customers screen is still being built. Aria itself cannot add them.
 1. Provide the customer name (required).
 2. Optionally add e-mail, phone, billing and shipping address, payment terms (default "Net 30"), tax ID and notes.
 3. Save. Each e-mail can only be used by one customer in your company ("Customer with this email already exists").
@@ -49,7 +49,7 @@ Invoices post to the ledger automatically, so the chart of accounts needs:
 Keywords: setup, prerequisites, accounts receivable account missing, sales tax payable account, account not found, invoice se pehle, zaroori accounts, پہلے سے ضروری, اکاؤنٹس ریسیوایبل
 
 ## How to create an invoice
-Invoices are created in FlowBooks Online through its API (POST /api/v1/invoices); the invoice screen is still being built. Aria cannot create invoices.
+You (the user) create invoices in FlowBooks Online, currently through its API (POST /api/v1/invoices) because its invoice screen is still being built. Aria itself is read-only and cannot create them for you.
 1. Make sure the required accounts exist (Accounts Receivable, an income account, and Sales Tax Payable if you charge tax).
 2. Make sure the customer exists in your company.
 3. Enter the invoice details: customer, invoice date, optional due date (default 30 days after the invoice date), notes and terms.
@@ -82,7 +82,7 @@ Ask Aria "which invoices are overdue?", "who owes me the most?" or for the recei
 Keywords: overdue, late payment, past due, unpaid invoices, der se, late invoices, kaun se invoice overdue hain, waqt guzar gaya, تاخیر, واجب الادا, لیٹ ادائیگی
 
 ## How to record a payment against an invoice (including partial payments)
-Payments are recorded in FlowBooks Online through its API (POST /api/v1/invoices/{id}/payment); Aria cannot record payments.
+You (the user) record payments in FlowBooks Online, currently through its API (POST /api/v1/invoices/{id}/payment). Aria itself is read-only and cannot record them for you.
 1. Choose the issued invoice (payments are refused on draft or cancelled invoices).
 2. Enter the amount received. It must be greater than zero and cannot be more than the balance due.
 3. Choose the Bank or Cash account that received the money, and optionally the payment date.

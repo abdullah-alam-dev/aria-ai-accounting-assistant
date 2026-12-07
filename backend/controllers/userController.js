@@ -1,6 +1,11 @@
-import User from '../models/User.js'
+import crypto from "node:crypto";
 import jwt from "jsonwebtoken";
+import { ValidationError, UniqueConstraintError } from "sequelize";
+import User from "../models/User.js";
 import { createDemoCompany, deleteExpiredDemoCompanies, DEMO_EMAIL_DOMAIN } from "../services/DemoSeedService.js";
+import { loginThrottle } from "../services/loginThrottle.js";
+import { tokenRevocation } from "../services/tokenRevocation.js";
+import { clientIp } from "../middlewares/security.js";
 
 // One-click demo: every visitor gets their own freshly seeded sample company
 // (so nobody sees anyone else's chats or data); old demo companies are removed.
@@ -10,221 +15,157 @@ const DEMO_LIMIT_PER_IP_PER_HOUR = 5;
 const DEMO_LIMIT_PER_HOUR = 60;
 const demoLog = []; // { ip, at }
 
-// Generate JWT Token
-const generateToken = (userId) => {
-  return jwt.sign({ id: userId }, process.env.JWT_SECRET, {
+const EMAIL_PATTERN = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[^\s@<>()[\]\\,;:"'.]{2,}$/;
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+const fail = (res, status, error) => res.status(status).json({ success: false, error });
+
+// Every token gets a unique id (jti) so that signing out can revoke it.
+const generateToken = (userId) =>
+  jwt.sign({ id: userId }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXP || "7d",
+    jwtid: crypto.randomUUID(),
   });
+
+// Returns an error message for the first invalid registration field, or null.
+const registrationProblem = (body) => {
+  const { email, password, accounting_method, fiscal_year_start } = body;
+  if (typeof email !== "string" || typeof password !== "string" || !email.trim() || !password) {
+    return "Email and password are required";
+  }
+  if (email.trim().length > 254 || !EMAIL_PATTERN.test(email.trim())) return "Please enter a valid email address";
+  if (password.length < 8) return "Password must be at least 8 characters";
+  if (password.length > 128) return "Password must be at most 128 characters";
+  if (email.trim().toLowerCase().endsWith(`@${DEMO_EMAIL_DOMAIN}`)) return "This email domain is reserved for demo companies";
+  const optionalText = { company_name: 255, currency: 10, timezone: 64 };
+  for (const [field, max] of Object.entries(optionalText)) {
+    const value = body[field];
+    if (value !== undefined && value !== null && (typeof value !== "string" || value.length > max)) {
+      return `Invalid ${field.replace("_", " ")}`;
+    }
+  }
+  if (accounting_method !== undefined && !["accrual", "cash"].includes(accounting_method)) return "Invalid accounting method";
+  if (fiscal_year_start !== undefined && (typeof fiscal_year_start !== "string" || !DATE_PATTERN.test(fiscal_year_start) || Number.isNaN(Date.parse(fiscal_year_start)))) {
+    return "Invalid fiscal year start date";
+  }
+  return null;
 };
 
-// @desc    Register new user
-// @route   POST /api/users/register
-// @access  Public
+// Database validation errors are the client's fault (400), never a 500 that leaks internals.
+const dbErrorResponse = (res, error, context) => {
+  if (error instanceof UniqueConstraintError) return fail(res, 400, "User already exists with this email");
+  if (error instanceof ValidationError) {
+    const field = error.errors?.[0]?.path;
+    return fail(res, 400, field ? `Invalid ${String(field).replace(/_/g, " ")}` : "Invalid input");
+  }
+  console.error(`${context} error:`, error.message);
+  return fail(res, 500, "Something went wrong. Please try again.");
+};
+
+// @route   POST /api/v1/users/register  (public)
 const registerUserController = async (req, res) => {
+  const body = req.body && typeof req.body === "object" ? req.body : {};
+  const problem = registrationProblem(body);
+  if (problem) return fail(res, 400, problem);
+  const email = body.email.trim();
+
   try {
-    const {
-      email,
-      password,
-      company_name,
-      accounting_method,
-      fiscal_year_start,
-      currency,
-      timezone,
-    } = req.body;
-
-    if (!email || !password) {
-      return res.status(400).json({
-        success: false,
-        error: "Email and password are required",
-      });
-    }
-    if (String(password).length < 8) {
-      return res.status(400).json({
-        success: false,
-        error: "Password must be at least 8 characters",
-      });
-    }
-    // Demo companies live on a reserved domain and are deleted automatically
-    if (String(email).toLowerCase().trim().endsWith(`@${DEMO_EMAIL_DOMAIN}`)) {
-      return res.status(400).json({
-        success: false,
-        error: "This email domain is reserved for demo companies",
-      });
-    }
-
-    // Check if user already exists
-    const existingUser = await User.findOne({ where: { email } });
-    if (existingUser) {
-      return res.status(400).json({
-        success: false,
-        error: "User already exists with this email",
-      });
-    }
-
-    // Create user
+    if (await User.findOne({ where: { email } })) return fail(res, 400, "User already exists with this email");
     const user = await User.create({
       email,
-      password_hash: password, // Will be hashed by the beforeCreate hook
-      company_name,
-      accounting_method: accounting_method || "accrual",
-      fiscal_year_start: fiscal_year_start || "2024-01-01",
-      currency: currency || "USD",
-      timezone: timezone || "UTC",
+      password_hash: body.password, // hashed by the model's beforeCreate hook
+      company_name: body.company_name,
+      accounting_method: body.accounting_method || "accrual",
+      fiscal_year_start: body.fiscal_year_start || "2024-01-01",
+      currency: body.currency || "USD",
+      timezone: body.timezone || "UTC",
     });
-
-    // Generate token
-    const token = generateToken(user.id);
-
-    // Return user data (without password)
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
       message: "User registered successfully",
-      data: {
-        user: user.toSafeObject(),
-        token,
-      },
+      data: { user: user.toSafeObject(), token: generateToken(user.id) },
     });
   } catch (error) {
-    console.error("Register error:", error);
-    res.status(500).json({
-      success: false,
-      error: error.message,
-    });
+    return dbErrorResponse(res, error, "Register");
   }
 };
 
-// @desc    Login user
-// @route   POST /api/users/login
-// @access  Public
+// @route   POST /api/v1/users/login  (public, throttled per IP + email)
 const loginUserController = async (req, res) => {
+  const { email, password } = req.body && typeof req.body === "object" ? req.body : {};
+  if (typeof email !== "string" || typeof password !== "string" || !email.trim() || !password) {
+    return fail(res, 400, "Email and password are required");
+  }
+  if (email.length > 254 || password.length > 128) return fail(res, 400, "Invalid email or password");
+
+  const ip = clientIp(req);
+  const wait = loginThrottle.retryAfter(ip, email);
+  if (wait) {
+    res.setHeader("Retry-After", String(wait));
+    return fail(res, 429, `Too many failed sign-in attempts. Try again in ${Math.ceil(wait / 60)} minute(s).`);
+  }
+
   try {
-    const { email, password } = req.body;
-    if (!email || !password) {
-      return res.status(400).json({
-        success: false,
-        error: "Email and password are required",
-      });
+    const user = await User.findOne({ where: { email: email.trim() } });
+    if (!user || !(await user.checkPassword(password))) {
+      loginThrottle.fail(ip, email);
+      return fail(res, 401, "Invalid email or password");
     }
-
-    // Check if user exists
-    const user = await User.findOne({ where: { email } });
-    if (!user) {
-      return res.status(401).json({
-        success: false,
-        error: "Invalid email or password",
-      });
-    }
-
-    // Check password
-    const isPasswordValid = await user.checkPassword(password);
-    if (!isPasswordValid) {
-      return res.status(401).json({
-        success: false,
-        error: "Invalid email or password",
-      });
-    }
-
-    // Generate token
-    const token = generateToken(user.id);
-
-    res.json({
+    loginThrottle.succeed(ip, email);
+    return res.json({
       success: true,
       message: "Login successful",
-      data: {
-        user: user.toSafeObject(),
-        token,
-      },
+      data: { user: user.toSafeObject(), token: generateToken(user.id) },
     });
   } catch (error) {
-    console.error("Login error:", error);
-    res.status(500).json({
-      success: false,
-      error: error.message,
-    });
+    return dbErrorResponse(res, error, "Login");
   }
 };
 
-// @desc    Start a demo session with a freshly seeded sample company
-// @route   POST /api/v1/users/demo
-// @access  Public (rate limited)
+// @route   POST /api/v1/users/demo  (public, rate limited)
 const demoLoginController = async (req, res) => {
-  if (!DEMO_ENABLED) {
-    return res.status(404).json({ success: false, error: "The demo is not enabled on this server" });
-  }
+  if (!DEMO_ENABLED) return fail(res, 404, "The demo is not enabled on this server");
   const now = Date.now();
   while (demoLog.length && now - demoLog[0].at > 3_600_000) demoLog.shift();
-  const ip = String(req.headers["x-forwarded-for"] || req.ip || "").split(",")[0].trim();
+  const ip = clientIp(req);
   if (demoLog.length >= DEMO_LIMIT_PER_HOUR || demoLog.filter((d) => d.ip === ip).length >= DEMO_LIMIT_PER_IP_PER_HOUR) {
-    return res.status(429).json({
-      success: false,
-      error: "Too many demo sessions were started recently. Please try again later.",
-    });
+    return fail(res, 429, "Too many demo sessions were started recently. Please try again later.");
   }
   demoLog.push({ ip, at: now });
 
   try {
-    await deleteExpiredDemoCompanies(DEMO_TTL_HOURS).catch((error) =>
-      console.warn("Demo cleanup failed:", error.message)
-    );
+    await deleteExpiredDemoCompanies(DEMO_TTL_HOURS).catch((error) => console.warn("Demo cleanup failed:", error.message));
     const user = await createDemoCompany();
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
       message: "Demo company ready",
       data: { user: { ...user.toSafeObject(), is_demo: true }, token: generateToken(user.id) },
     });
   } catch (error) {
-    console.error("Demo login error:", error);
-    res.status(500).json({ success: false, error: "Could not start the demo. Please try again." });
+    console.error("Demo login error:", error.message);
+    return fail(res, 500, "Could not start the demo. Please try again.");
   }
 };
 
-// @desc    Logout user
-// @route   POST /api/users/logout
-// @access  Private
+// @route   POST /api/v1/users/logout  (private): the token stops working at once
 const logoutUserController = async (req, res) => {
   try {
-    // In a real app, you might blacklist the token here
-    // For now, we'll just return success
-
-    res.json({
-      success: true,
-      message: "Logout successful",
-    });
+    await tokenRevocation.revoke(req.token.jti, req.token.exp);
+    return res.json({ success: true, message: "Logout successful" });
   } catch (error) {
-    console.error("Logout error:", error);
-    res.status(500).json({
-      success: false,
-      error: error.message,
-    });
+    console.error("Logout error:", error.message);
+    return fail(res, 500, "Could not sign out. Please try again.");
   }
 };
 
-// @desc    Get current user profile
-// @route   GET /api/users/me
-// @access  Private
-const getCurrentUserController = async (req, res) => {
-  try {
-    const user = await User.findByPk(req.user.id, {
-      attributes: { exclude: ["password_hash"] },
-    });
-
-    res.json({
-      success: true,
-      data: { user },
-    });
-  } catch (error) {
-    console.error("Get current user error:", error);
-    res.status(500).json({
-      success: false,
-      error: error.message,
-    });
-  }
-};
+// @route   GET /api/v1/users/me  (private)
+const getCurrentUserController = (req, res) => res.json({ success: true, data: { user: req.user } });
 
 export {
   demoLoginController,
   registerUserController,
   loginUserController,
   logoutUserController,
-  getCurrentUserController
+  getCurrentUserController,
+  generateToken,
 };

@@ -52,6 +52,11 @@ const D = r.json?.data?.token;
 r = await call('POST', '/users/demo'); check('second demo company', r.status === 201, r);
 r = await call('GET', '/users/me', D); const demoUser = r.json?.data?.user;
 check('demo company profile', demoUser?.company_name === 'Al-Noor Office Supplies (demo)' && demoUser?.currency === 'PKR', demoUser);
+r = await call('POST', '/users/login', null, { email, password: 'Passw0rd!x' }); const L = r.json?.data?.token;
+r = await call('POST', '/users/logout', L); check('logout', r.status === 200, r);
+r = await call('GET', '/users/me', L); check('token rejected after logout', r.status === 401, r);
+r = await call('GET', '/users/me', A); check('other sessions stay signed in', r.status === 200, r);
+r = await call('POST', '/users/register', null, { email: 'not-an-email', password: 'Passw0rd!x' }); check('invalid e-mail -> 400', r.status === 400, r);
 
 // ---- Part 2: Aria's ledger tools on the demo company (no AI calls) ----
 const { executeTool, todayFor } = await import('../services/aria/ledgerTools.js');
