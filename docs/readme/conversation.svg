@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-label="A living conversation with Aria in Roman Urdu and Urdu">
+<title>One conversation, three languages, thirteen tools</title>
+<defs>
+<linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080d21"/><stop offset="1" stop-color="#160f38"/></linearGradient>
+<linearGradient id="bub" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+<linearGradient id="ans" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f2b3d"/><stop offset="1" stop-color="#123524"/></linearGradient>
+<style>
+text{font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Noto Nastaliq Urdu',sans-serif}
+@keyframes drift{0%{transform:translateX(0)}50%{transform:translateX(60px)}100%{transform:translateX(0)}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.slide{animation:slide 9s ease-in-out infinite}@keyframes slide{0%,8%{opacity:0;transform:translateX(46px)}18%,88%{opacity:1;transform:translateX(0)}96%,100%{opacity:0;transform:translateX(-18px)}}
+.slide2{animation:slide2 9s ease-in-out infinite}@keyframes slide2{0%,26%{opacity:0;transform:translateY(26px)}40%,88%{opacity:1;transform:translateY(0)}96%,100%{opacity:0}}
+.slide3{animation:slide3 9s ease-in-out infinite}@keyframes slide3{0%,58%{opacity:0;transform:translateX(-46px)}72%,90%{opacity:1;transform:translateX(0)}97%,100%{opacity:0}}
+.caret{animation:pulse 1s steps(1) infinite}
+.flow{stroke-dasharray:7 9;animation:dash 1.4s linear infinite}@keyframes dash{to{stroke-dashoffset:-32}}
+</style></defs>
+<rect width="1200" height="470" rx="28" fill="url(#bg2)"/>
+<ellipse cx="1050" cy="30" rx="380" ry="120" fill="#7c3aed" opacity=".25"/><ellipse cx="120" cy="450" rx="380" ry="120" fill="#0891b2" opacity=".22"/>
+<circle cx="70" cy="52" r="9" fill="#f87171"/><circle cx="102" cy="52" r="9" fill="#fbbf24"/><circle cx="134" cy="52" r="9" fill="#34d399"/>
+<text x="600" y="60" text-anchor="middle" font-size="19" letter-spacing="4" fill="#a5b4fc" font-weight="700">ONE CONVERSATION · THREE LANGUAGES · THIRTEEN TOOLS</text>
+<g class="slide"><rect x="560" y="92" width="570" height="62" rx="26" fill="url(#bub)"/>
+<text x="600" y="131" font-size="25" fill="#fff" font-weight="600">which invoices are overdue?</text></g>
+<path d="M640 170 C 520 205, 420 200, 330 232" fill="none" stroke="#38bdf8" stroke-width="2.4" class="flow"/>
+<g class="slide2"><rect x="70" y="196" width="660" height="86" rx="26" fill="url(#ans)" stroke="#34d399" stroke-opacity=".55"/>
+<text x="102" y="232" font-size="23" fill="#ecfdf5">5 invoices overdue hain — total <tspan fill="#fcd34d" font-weight="800">PKR 690,021</tspan></text>
+<text x="102" y="264" font-size="21" fill="#a7f3d0">sab se zyada kis ne dene hain, woh bhi bata dun? <tspan class="caret" fill="#34d399">▌</tspan></text></g>
+<g class="slide3"><rect x="470" y="196" width="0" height="0" fill="none"/>
+<rect x="770" y="196" width="360" height="86" rx="26" fill="#2a1a05" stroke="#fbbf24" stroke-opacity=".6"/>
+<text x="1100" y="240" text-anchor="end" font-size="25" fill="#fef3c7">کن کسٹمرز نے پیسے دینے ہیں؟</text>
+<text x="1100" y="268" text-anchor="end" font-size="16" fill="#fcd34d">answered right-to-left · Nastaliq</text></g>
+<text x="70" y="292" font-size="15" letter-spacing="3" fill="#94a3b8" font-weight="700">13 READ-ONLY TOOLS · SQL DOES THE MATHS</text>
+<g opacity=".35"><rect x="70" y="300" width="140" height="34" rx="17" fill="#111827" stroke="#334155"/>
+    <circle cx="88" cy="317" r="5" fill="#475569"><animate attributeName="fill" values="#475569;#34d399;#475569" dur="7.8s" begin="0.0s" repeatCount="indefinite"/></circle>
+    <text x="102" y="322" font-size="14.5" fill="#cbd5e1">overview</text>
+    <animate attributeName="opacity" values=".35;1;.35" dur="7.8s" begin="0.0s" repeatCount="indefinite"/></g><g opacity=".35"><rect x="222" y="300" width="140" height="34" rx="17" fill="#111827" stroke="#334155"/>
+    <circle cx="240" cy="317" r="5" fill="#475569"><animate attributeName="fill" values="#475569;#34d399;#475569" dur="7.8s" begin="0.6s" repeatCount="indefinite"/></circle>
+    <text x="254" y="322" font-size="14.5" fill="#cbd5e1">invoices</text>
+    <animate attributeName="opacity" values=".35;1;.35" dur="7.8s" begin="0.6s" repeatCount="indefinite"/></g><g opacity=".35"><rect x="374" y="300" width="140" height="34" rx="17" fill="#111827" stroke="#334155"/>
+    <circle cx="392" cy="317" r="5" fill="#475569"><animate attributeName="fill" values="#475569;#34d399;#475569" dur="7.8s" begin="1.2s" repeatCount="indefinite"/></circle>
+    <text x="406" y="322" font-size="14.5" fill="#cbd5e1">customers</text>
+    <animate attributeName="opacity" values=".35;1;.35" dur="7.8s" begin="1.2s" repeatCount="indefinite"/></g><g opacity=".35"><rect x="526" y="300" width="140" height="34" rx="17" fill="#111827" stroke="#334155"/>
+    <circle cx="544" cy="317" r="5" fill="#475569"><animate attributeName="fill" values="#475569;#34d399;#475569" dur="7.8s" begin="1.8s" repeatCount="indefinite"/></circle>
+    <text x="558" y="322" font-size="14.5" fill="#cbd5e1">reports</text>
+    <animate attributeName="opacity" values=".35;1;.35" dur="7.8s" begin="1.8s" repeatCount="indefinite"/></g><g opacity=".35"><rect x="678" y="300" width="140" height="34" rx="17" fill="#111827" stroke="#334155"/>
+    <circle cx="696" cy="317" r="5" fill="#475569"><animate attributeName="fill" values="#475569;#34d399;#475569" dur="7.8s" begin="2.4s" repeatCount="indefinite"/></circle>
+    <text x="710" y="322" font-size="14.5" fill="#cbd5e1">aging</text>
+    <animate attributeName="opacity" values=".35;1;.35" dur="7.8s" begin="2.4s" repeatCount="indefinite"/></g><g opacity=".35"><rect x="830" y="300" width="140" height="34" rx="17" fill="#111827" stroke="#334155"/>
+    <circle cx="848" cy="317" r="5" fill="#475569"><animate attributeName="fill" values="#475569;#34d399;#475569" dur="7.8s" begin="3.0s" repeatCount="indefinite"/></circle>
+    <text x="862" y="322" font-size="14.5" fill="#cbd5e1">sales</text>
+    <animate attributeName="opacity" values=".35;1;.35" dur="7.8s" begin="3.0s" repeatCount="indefinite"/></g><g opacity=".35"><rect x="982" y="300" width="140" height="34" rx="17" fill="#111827" stroke="#334155"/>
+    <circle cx="1000" cy="317" r="5" fill="#475569"><animate attributeName="fill" values="#475569;#34d399;#475569" dur="7.8s" begin="3.6s" repeatCount="indefinite"/></circle>
+    <text x="1014" y="322" font-size="14.5" fill="#cbd5e1">help</text>
+    <animate attributeName="opacity" values=".35;1;.35" dur="7.8s" begin="3.6s" repeatCount="indefinite"/></g><g opacity=".35"><rect x="70" y="344" width="140" height="34" rx="17" fill="#111827" stroke="#334155"/>
+    <circle cx="88" cy="361" r="5" fill="#475569"><animate attributeName="fill" values="#475569;#34d399;#475569" dur="7.8s" begin="4.2s" repeatCount="indefinite"/></circle>
+    <text x="102" y="366" font-size="14.5" fill="#cbd5e1">products</text>
+    <animate attributeName="opacity" values=".35;1;.35" dur="7.8s" begin="4.2s" repeatCount="indefinite"/></g><g opacity=".35"><rect x="222" y="344" width="140" height="34" rx="17" fill="#111827" stroke="#334155"/>
+    <circle cx="240" cy="361" r="5" fill="#475569"><animate attributeName="fill" values="#475569;#34d399;#475569" dur="7.8s" begin="4.8s" repeatCount="indefinite"/></circle>
+    <text x="254" y="366" font-size="14.5" fill="#cbd5e1">vendors</text>
+    <animate attributeName="opacity" values=".35;1;.35" dur="7.8s" begin="4.8s" repeatCount="indefinite"/></g><g opacity=".35"><rect x="374" y="344" width="140" height="34" rx="17" fill="#111827" stroke="#334155"/>
+    <circle cx="392" cy="361" r="5" fill="#475569"><animate attributeName="fill" values="#475569;#34d399;#475569" dur="7.8s" begin="5.4s" repeatCount="indefinite"/></circle>
+    <text x="406" y="366" font-size="14.5" fill="#cbd5e1">accounts</text>
+    <animate attributeName="opacity" values=".35;1;.35" dur="7.8s" begin="5.4s" repeatCount="indefinite"/></g><g opacity=".35"><rect x="526" y="344" width="140" height="34" rx="17" fill="#111827" stroke="#334155"/>
+    <circle cx="544" cy="361" r="5" fill="#475569"><animate attributeName="fill" values="#475569;#34d399;#475569" dur="7.8s" begin="6.0s" repeatCount="indefinite"/></circle>
+    <text x="558" y="366" font-size="14.5" fill="#cbd5e1">journal</text>
+    <animate attributeName="opacity" values=".35;1;.35" dur="7.8s" begin="6.0s" repeatCount="indefinite"/></g><g opacity=".35"><rect x="678" y="344" width="140" height="34" rx="17" fill="#111827" stroke="#334155"/>
+    <circle cx="696" cy="361" r="5" fill="#475569"><animate attributeName="fill" values="#475569;#34d399;#475569" dur="7.8s" begin="6.6s" repeatCount="indefinite"/></circle>
+    <text x="710" y="366" font-size="14.5" fill="#cbd5e1">invoice</text>
+    <animate attributeName="opacity" values=".35;1;.35" dur="7.8s" begin="6.6s" repeatCount="indefinite"/></g><g opacity=".35"><rect x="830" y="344" width="140" height="34" rx="17" fill="#111827" stroke="#334155"/>
+    <circle cx="848" cy="361" r="5" fill="#475569"><animate attributeName="fill" values="#475569;#34d399;#475569" dur="7.8s" begin="7.2s" repeatCount="indefinite"/></circle>
+    <text x="862" y="366" font-size="14.5" fill="#cbd5e1">customer</text>
+    <animate attributeName="opacity" values=".35;1;.35" dur="7.8s" begin="7.2s" repeatCount="indefinite"/></g>
+</svg>
