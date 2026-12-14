@@ -44,6 +44,10 @@ the smoke suite, and `##` sections across the five knowledge-base files.</sub>
 
 ---
 
+<div align="center">
+<img src="docs/readme/trilingual.svg" alt="Animated trilingual chat: questions in English, Roman Urdu and Urdu script, answers streaming from SQL" width="100%">
+</div>
+
 ## 🚀 Your first 60 seconds
 
 1. **Open the [live demo](https://abdullah-code-causa-ai.hf.space/aria)** and click
@@ -144,6 +148,10 @@ flowchart LR
 Defaults are `gemini-3.5-flash-lite` → `gemini-3.5-flash` → `gemini-2.5-flash` (configurable),
 called over Gemini's REST streaming API with no SDK. A rejected API key is never retried; a
 rate-limited one waits once, briefly, instead of hammering.
+
+<div align="center">
+<img src="docs/readme/ledger-balance.svg" alt="Animated double-entry balance: debit and credit pans settling level" width="100%">
+</div>
 
 ## 🔧 The 13 tools
 
@@ -320,6 +328,10 @@ frontend/src/
 
 Stream events: `meta`, `tool` (status chip), `token`, `status` (all models busy, retrying), `reset`
 (discard the partial answer; a fallback model rewrites it), `title`, `done`, `error`.
+
+<div align="center">
+<img src="docs/readme/divider.svg" alt="Animated divider: 13 tools, 129 tests, 43 of 43 retrieval" width="100%">
+</div>
 
 ## 🚧 Honest limitations
 
