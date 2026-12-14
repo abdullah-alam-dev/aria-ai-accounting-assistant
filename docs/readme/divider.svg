@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 64" width="1200" height="64" role="img"><style>text{font-family:Verdana,Geneva,sans-serif}
+@keyframes pulse{0%{opacity:.9;transform:scale(.35)}70%{opacity:0}100%{opacity:0;transform:scale(1)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes sweep{0%{transform:translateX(-350px) skewX(-18deg)}100%{transform:translateX(1400px) skewX(-18deg)}}
+.ring{transform-origin:center;transform-box:fill-box;animation:pulse 2.6s ease-out infinite}
+.blink{animation:blink 1.6s ease-in-out infinite}
+.floaty{animation:floaty 4s ease-in-out infinite}
+.flow{stroke-dasharray:8 8;animation:dash 1.2s linear infinite}
+</style>
+<rect width="1200" height="64" rx="32" fill="#0d0a24"/>
+<path d="M40 32H1160" stroke="#8E75B2" stroke-width="3" class="flow"/>
+<circle r="8" fill="#3ddc97"><animateMotion dur="5s" repeatCount="indefinite" path="M40 32H1160"/></circle>
+<rect x="320" y="10" width="560" height="44" rx="22" fill="#171233" stroke="#3d2f6e"/>
+<text x="600" y="40" text-anchor="middle" font-size="18" font-weight="bold" fill="#f6f2ff">13 TOOLS &#160;•&#160; 129 TESTS &#160;•&#160; 43/43 RETRIEVAL</text></svg>
