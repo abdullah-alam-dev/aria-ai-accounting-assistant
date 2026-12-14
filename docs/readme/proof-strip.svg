@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" width="1200" height="180" role="img" aria-label="Aria proof strip: 13 tools, 129 tests, 43 of 43 retrieval, 3 languages, 47 help sections">
+<title>Counted from the repo, not claimed</title>
+<defs><linearGradient id="bg3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#070b1d"/><stop offset=".5" stop-color="#181040"/><stop offset="1" stop-color="#04202b"/></linearGradient>
+<style>
+text{font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Noto Nastaliq Urdu',sans-serif}
+@keyframes drift{0%{transform:translateX(0)}50%{transform:translateX(60px)}100%{transform:translateX(0)}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></defs>
+<rect width="1200" height="180" rx="24" fill="url(#bg3)"/><g><rect x="36" y="34" width="204" height="112" rx="22" fill="#0b1226" stroke="#38bdf8" stroke-opacity=".65" stroke-width="1.6">
+    <animate attributeName="stroke-opacity" values=".35;1;.35" dur="3.4s" begin="0.00s" repeatCount="indefinite"/></rect>
+    <text x="138" y="96" text-anchor="middle" font-size="46" font-weight="900" fill="#38bdf8">13</text>
+    <text x="138" y="126" text-anchor="middle" font-size="14.5" letter-spacing="2.4" fill="#cbd5e1" font-weight="700">READ-ONLY TOOLS</text>
+    <circle cx="138" cy="34" r="4.5" fill="#38bdf8"><animate attributeName="opacity" values="1;.2;1" dur="2s" begin="0.0s" repeatCount="indefinite"/></circle></g><g><rect x="264" y="34" width="204" height="112" rx="22" fill="#0b1226" stroke="#a78bfa" stroke-opacity=".65" stroke-width="1.6">
+    <animate attributeName="stroke-opacity" values=".35;1;.35" dur="3.4s" begin="0.55s" repeatCount="indefinite"/></rect>
+    <text x="366" y="96" text-anchor="middle" font-size="46" font-weight="900" fill="#a78bfa">129</text>
+    <text x="366" y="126" text-anchor="middle" font-size="14.5" letter-spacing="2.4" fill="#cbd5e1" font-weight="700">UNIT TESTS</text>
+    <circle cx="366" cy="34" r="4.5" fill="#a78bfa"><animate attributeName="opacity" values="1;.2;1" dur="2s" begin="0.4s" repeatCount="indefinite"/></circle></g><g><rect x="492" y="34" width="204" height="112" rx="22" fill="#0b1226" stroke="#34d399" stroke-opacity=".65" stroke-width="1.6">
+    <animate attributeName="stroke-opacity" values=".35;1;.35" dur="3.4s" begin="1.10s" repeatCount="indefinite"/></rect>
+    <text x="594" y="96" text-anchor="middle" font-size="46" font-weight="900" fill="#34d399">43/43</text>
+    <text x="594" y="126" text-anchor="middle" font-size="14.5" letter-spacing="2.4" fill="#cbd5e1" font-weight="700">RETRIEVAL EVAL</text>
+    <circle cx="594" cy="34" r="4.5" fill="#34d399"><animate attributeName="opacity" values="1;.2;1" dur="2s" begin="0.8s" repeatCount="indefinite"/></circle></g><g><rect x="720" y="34" width="204" height="112" rx="22" fill="#0b1226" stroke="#f472b6" stroke-opacity=".65" stroke-width="1.6">
+    <animate attributeName="stroke-opacity" values=".35;1;.35" dur="3.4s" begin="1.65s" repeatCount="indefinite"/></rect>
+    <text x="822" y="96" text-anchor="middle" font-size="46" font-weight="900" fill="#f472b6">3</text>
+    <text x="822" y="126" text-anchor="middle" font-size="14.5" letter-spacing="2.4" fill="#cbd5e1" font-weight="700">LANGUAGES</text>
+    <circle cx="822" cy="34" r="4.5" fill="#f472b6"><animate attributeName="opacity" values="1;.2;1" dur="2s" begin="1.2s" repeatCount="indefinite"/></circle></g><g><rect x="948" y="34" width="204" height="112" rx="22" fill="#0b1226" stroke="#fbbf24" stroke-opacity=".65" stroke-width="1.6">
+    <animate attributeName="stroke-opacity" values=".35;1;.35" dur="3.4s" begin="2.20s" repeatCount="indefinite"/></rect>
+    <text x="1050" y="96" text-anchor="middle" font-size="46" font-weight="900" fill="#fbbf24">47</text>
+    <text x="1050" y="126" text-anchor="middle" font-size="14.5" letter-spacing="2.4" fill="#cbd5e1" font-weight="700">HELP SECTIONS</text>
+    <circle cx="1050" cy="34" r="4.5" fill="#fbbf24"><animate attributeName="opacity" values="1;.2;1" dur="2s" begin="1.6s" repeatCount="indefinite"/></circle></g></svg>
