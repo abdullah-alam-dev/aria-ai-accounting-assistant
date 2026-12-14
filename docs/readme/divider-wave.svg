@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 96" width="1200" height="96" role="img" aria-label="Animated sound-wave divider">
+<title>English · Roman Urdu · اردو</title>
+<defs><linearGradient id="dw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+<style>
+text{font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Noto Nastaliq Urdu',sans-serif}
+@keyframes drift{0%{transform:translateX(0)}50%{transform:translateX(60px)}100%{transform:translateX(0)}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.flow{stroke-dasharray:10 12;animation:dash 1.6s linear infinite}@keyframes dash{to{stroke-dashoffset:-44}}</style></defs>
+<polyline points="0,45 30,53 60,61 90,67 120,70 150,70 180,67 210,61 240,53 270,45 300,36 330,28 360,22 390,20 420,20 450,24 480,30 510,38 540,46 570,55 600,63 630,68 660,70 690,70 720,66 750,59 780,51 810,43 840,34 870,27 900,22 930,20 960,21 990,25 1020,32 1050,40 1080,48 1110,57 1140,64 1170,69 1200,70" fill="none" stroke="url(#dw)" stroke-width="3" stroke-linecap="round" class="flow" opacity=".9"/>
+<circle r="7" fill="#fff"><animateMotion dur="7s" repeatCount="indefinite" path="M0,45 Q300,-15 600,45 T1200,45"/></circle>
+<text x="600" y="88" text-anchor="middle" font-size="14" letter-spacing="5" fill="#94a3b8" font-weight="700">ENGLISH · ROMAN URDU · اردو · REAL NUMBERS ONLY</text></svg>
