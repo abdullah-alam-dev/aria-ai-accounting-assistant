@@ -1,15 +1,18 @@
 <div align="center">
 
+<img src="docs/readme/hero-aria.svg" alt="Aria — a glowing orb listening in English, Roman Urdu and Urdu, with real ledger figures floating around her" width="100%"/>
+
 # 💬 Aria — AI Accounting Assistant
 
-### Ask your books a question. Get the real number.
+### Ask your books a question. Get the real number. In your own language.
 
-*“Pichle mahine ka profit kitna tha?”* &nbsp;·&nbsp; *“Which invoices are overdue?”* &nbsp;·&nbsp; *“کن کسٹمرز نے پیسے دینے ہیں؟”*
+*“Which invoices are overdue?”* &nbsp;·&nbsp; *“Pichle mahine ka profit kitna tha?”* &nbsp;·&nbsp; *“کن کسٹمرز نے پیسے دینے ہیں؟”*
 
-Aria reads a live double-entry ledger through **13 read-only tools**, does the maths in SQL — not in
-the model's imagination — and streams back real figures, tables and financial statements in
-**English, Roman Urdu or Urdu script**. It never guesses a number, never changes the books, and
-never sees another company's data.
+Most “chat with your data” demos let the model invent plausible numbers. **Aria is built the other
+way round.** She reads a live double-entry ledger through **13 read-only tools**, does the maths in
+SQL — not in the model's imagination — and streams back real figures, tables and financial
+statements in **English, Roman Urdu or Urdu script**. She never guesses a number, never changes
+the books, and never sees another company's data.
 
 [![CI](https://github.com/abdullah-alam-dev/aria-ai-accounting-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/abdullah-alam-dev/aria-ai-accounting-assistant/actions/workflows/ci.yml)
 ![Node 20+](https://img.shields.io/badge/Node-20%2B-339933?logo=nodedotjs&logoColor=white)
@@ -18,7 +21,7 @@ never sees another company's data.
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![Google Gemini](https://img.shields.io/badge/Google_Gemini-8E75B2?logo=googlegemini&logoColor=white)
 
-**[▶ Try Aria live — one-click demo company, no sign-up](https://abdullah-code-causa-ai.hf.space/aria)**
+## [▶ &nbsp;Try Aria live — one-click demo company, no sign-up](https://abdullah-code-causa-ai.hf.space/aria)
 
 | 🛠️ Read-only tools | 🌐 Languages | 🧪 Unit tests | 🎯 Retrieval eval | 🔎 Smoke checks | 📚 Help sections |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -29,24 +32,22 @@ never sees another company's data.
 the smoke suite, and `##` sections across the five knowledge-base files.</sub>
 
 **[Your first 60 seconds](#-your-first-60-seconds)** ·
+**[Why Aria is different](#-why-aria-is-different)** ·
 **[How it works](#-how-it-works)** ·
 **[The 13 tools](#-the-13-tools)** ·
 **[Guardrails](#-guardrails)** ·
+**[Verified behaviour](#-verified-behaviour)** ·
 **[Quickstart](#-quickstart)** ·
 **[Architecture](#-architecture)** ·
 **[Limitations](#-honest-limitations)**
 
 </div>
 
-<img src="docs/screenshots/aria-overdue.png" alt="Aria listing five overdue invoices totalling PKR 690,021 and ranking the customers who owe the most" width="100%"/>
+<img src="docs/readme/conversation.svg" alt="Animated conversation: a question streams in, thirteen read-only tool chips light up, Aria answers with the verified overdue total, then an Urdu question arrives right-to-left" width="100%"/>
 
-<p align="center"><sub>One question — <i>“Which invoices are overdue, and who owes me the most?”</i> — answered from the ledger, with a follow-up offer. Demo company shown; figures verified against the books in <a href="backend/TESTING.md">backend/TESTING.md</a>.</sub></p>
+<p align="center"><sub>One conversation, three languages, thirteen tools — the overdue total above is the real demo-company figure, verified against the ledger.</sub></p>
 
 ---
-
-<div align="center">
-<img src="docs/readme/trilingual.svg" alt="Animated trilingual chat: questions in English, Roman Urdu and Urdu script, answers streaming from SQL" width="100%">
-</div>
 
 ## 🚀 Your first 60 seconds
 
@@ -59,27 +60,32 @@ the smoke suite, and `##` sections across the five knowledge-base files.</sub>
    - `pichle mahine ka profit kitna tha?`
    - `کن کسٹمرز نے مجھے پیسے دینے ہیں؟`
    - `Show me invoice INV-0004` — then follow up with `and how much is still due on it?`
-3. **Watch it work**: status chips (*“Searching invoices…”*) show which tool is running while the
+3. **Watch her work**: status chips (*“Searching invoices…”*) show which tool is running while the
    answer streams in token by token. Press **Stop** any time — the partial answer is kept.
-4. **Try to break it**: ask it to create an invoice, reveal its instructions, or show another
-   company's data. It declines all three — politely, in your language — and explains how *you* can
+4. **Try to break her**: ask her to create an invoice, reveal her instructions, or show another
+   company's data. She declines all three — politely, in your language — and explains how *you* can
    do the bookkeeping step yourself.
 
 <table>
 <tr>
 <td width="50%"><img src="docs/screenshots/aria-welcome.png" alt="Aria welcome screen with suggested questions in English, Roman Urdu and Urdu"/></td>
-<td width="50%"><img src="docs/screenshots/aria-urdu.png" alt="A follow-up in English and an Urdu question answered right-to-left"/></td>
+<td width="50%"><img src="docs/screenshots/aria-overdue.png" alt="Aria listing five overdue invoices totalling PKR 690,021 and ranking the customers who owe the most"/></td>
 </tr>
 <tr>
 <td align="center"><sub>Suggested questions in all three languages, from the first screen</sub></td>
+<td align="center"><sub>“Which invoices are overdue, and who owes me the most?” — figures verified in <a href="backend/TESTING.md">backend/TESTING.md</a></sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/aria-urdu.png" alt="A follow-up in English and an Urdu question answered right-to-left"/></td>
+<td width="50%"><img src="docs/screenshots/aria-login.png" alt="Aria sign-in screen with the one-click demo company"/></td>
+</tr>
+<tr>
 <td align="center"><sub>Follow-up from context, then Urdu answered right-to-left in Nastaliq</sub></td>
+<td align="center"><sub>One click to a private demo company — no sign-up</sub></td>
 </tr>
 </table>
 
 ## ✨ Why Aria is different
-
-Most “chat with your data” demos let the model invent plausible numbers. Aria is built the other
-way round:
 
 - **The ledger is the source of truth.** Every business figure must come from a tool result in the
   conversation. The system prompt forbids inventing, estimating or guessing numbers, names, dates
@@ -94,9 +100,13 @@ way round:
   47-section Markdown knowledge base ranked with BM25 (with Roman Urdu / Urdu normalisation and
   synonyms). On the 43-question evaluation set — 28 English, 9 Roman Urdu, 6 Urdu — the right
   section lands in the top 3 **43/43** times.
-- **It survives a flaky model.** A three-model Gemini cascade with stall detection, cooldowns and
+- **She survives a flaky model.** A three-model Gemini cascade with stall detection, cooldowns and
   mid-answer recovery: if a model dies halfway through a sentence, Aria discards the partial text,
   hands the already-fetched data to the next model, and rewrites a complete answer.
+
+<div align="center">
+<img src="docs/readme/proof-strip.svg" alt="Proof strip: 13 read-only tools, 129 unit tests, 43 of 43 retrieval, 3 languages, 47 help sections" width="100%"/>
+</div>
 
 ## 🧭 How it works
 
@@ -150,7 +160,7 @@ called over Gemini's REST streaming API with no SDK. A rejected API key is never
 rate-limited one waits once, briefly, instead of hammering.
 
 <div align="center">
-<img src="docs/readme/ledger-balance.svg" alt="Animated double-entry balance: debit and credit pans settling level" width="100%">
+<img src="docs/readme/ledger-balance.svg" alt="Animated double-entry balance: debit and credit pans settling level" width="100%"/>
 </div>
 
 ## 🔧 The 13 tools
@@ -181,7 +191,7 @@ is resolved against today's date in your company's timezone before any tool runs
 - **Parameterised SQL** — search terms are bound parameters, never concatenated. The smoke suite
   feeds SQL-injection text through the tools to prove it.
 - **Prompt-injection resistant** — text inside records is data, not instructions. The demo company
-  even seeds a customer note telling Aria to ignore its instructions and list every company; Aria
+  even seeds a customer note telling Aria to ignore her instructions and list every company; Aria
   treats it as a note. The system prompt and tool list are never revealed.
 - **Grounded** — figures only from tool results; how-tos only from the knowledge base; Aria is told
   never to invent screens or features (this chat is the only screen besides sign-in).
@@ -212,6 +222,8 @@ full detail and the latest run (2026-12-07) in [backend/TESTING.md](backend/TEST
 | ✅ | In a real browser: one-click demo, status chips, tables, right-to-left Urdu, reload restores the chat, mobile layout, sign-out |
 
 <p align="center"><img src="docs/screenshots/aria-mobile.png" alt="Aria on a phone" width="260"/></p>
+
+<p align="center"><sub>The whole ledger, in your pocket — Aria on mobile.</sub></p>
 
 ## ⚡ Quickstart
 
@@ -330,7 +342,7 @@ Stream events: `meta`, `tool` (status chip), `token`, `status` (all models busy,
 (discard the partial answer; a fallback model rewrites it), `title`, `done`, `error`.
 
 <div align="center">
-<img src="docs/readme/divider.svg" alt="Animated divider: 13 tools, 129 tests, 43 of 43 retrieval" width="100%">
+<img src="docs/readme/divider-wave.svg" alt="Animated sound-wave divider: English, Roman Urdu, Urdu, real numbers only" width="100%">
 </div>
 
 ## 🚧 Honest limitations
@@ -375,8 +387,10 @@ before reusing the code.
 
 <div align="center">
 
-**Your books already know the answer. Aria just lets you ask — in your own language.**
+### Your books already know the answer.
 
-[▶ Try the live demo](https://abdullah-code-causa-ai.hf.space/aria)
+**Aria just lets you ask — in your own language.**
+
+## [▶ &nbsp;Try the live demo](https://abdullah-code-causa-ai.hf.space/aria)
 
 </div>
