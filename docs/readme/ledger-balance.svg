@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img"><style>text{font-family:Verdana,Geneva,sans-serif}
+@keyframes pulse{0%{opacity:.9;transform:scale(.35)}70%{opacity:0}100%{opacity:0;transform:scale(1)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes sweep{0%{transform:translateX(-350px) skewX(-18deg)}100%{transform:translateX(1400px) skewX(-18deg)}}
+.ring{transform-origin:center;transform-box:fill-box;animation:pulse 2.6s ease-out infinite}
+.blink{animation:blink 1.6s ease-in-out infinite}
+.floaty{animation:floaty 4s ease-in-out infinite}
+.flow{stroke-dasharray:8 8;animation:dash 1.2s linear infinite}
+
+@keyframes tilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(0deg)}}
+.beam{transform-origin:600px 92px;animation:tilt 5s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:260}55%,100%{stroke-dashoffset:0}}
+.draw{stroke-dasharray:260;animation:draw 5s ease-in-out infinite}
+</style>
+<rect width="1200" height="320" rx="24" fill="#0d0a24"/>
+<text x="60" y="56" font-size="28" font-weight="bold" fill="#f6f2ff">⚖️ DOUBLE-ENTRY, ALWAYS IN BALANCE</text>
+<text x="60" y="88" font-size="16" fill="#b7a8dd">Aria only reads the ledger — 129 unit tests guard every figure it speaks.</text>
+<g class="beam"><path d="M250 92 H950" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+<path d="M300 92 L235 185 M300 92 L365 185" stroke="#8E75B2" stroke-width="3"/>
+<path d="M205 185 Q300 225 395 185" fill="none" stroke="#ffd166" stroke-width="5"/>
+<path d="M900 92 L835 185 M900 92 L965 185" stroke="#8E75B2" stroke-width="3"/>
+<path d="M805 185 Q900 225 995 185" fill="none" stroke="#3ddc97" stroke-width="5"/></g>
+<path d="M600 92 V245 M520 245 H680" stroke="#e8e2ff" stroke-width="7" stroke-linecap="round"/>
+<text x="300" y="255" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffd166">DEBIT</text>
+<text x="900" y="255" text-anchor="middle" font-size="20" font-weight="bold" fill="#3ddc97">CREDIT</text>
+<path d="M430 285 H770" stroke="#3ddc97" stroke-width="4" class="draw"/>
+<text x="600" y="312" text-anchor="middle" font-size="16" fill="#b9d8ca">43/43 retrieval cases in top 3 · English · Roman Urdu · اردو</text></svg>
