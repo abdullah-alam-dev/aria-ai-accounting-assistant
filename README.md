@@ -1,58 +1,105 @@
-<p align="center"><a href="https://abdullah-code-causa-ai.hf.space/aria"><img src="docs/assets/card.svg" width="100%" alt="Aria — open the live demo"/></a></p>
-
-<p align="center"><a href="https://abdullah-code-causa-ai.hf.space/aria"><img src="https://img.shields.io/badge/%E2%96%B6_Try_Aria_live_%E2%80%94_one--click_demo_company,_no_sign--up-1d6b5a?style=for-the-badge&logoColor=white" alt="Open the live demo"/></a></p>
-
 <div align="center">
 
-# Aria — AI accounting assistant
+# 💬 Aria — AI Accounting Assistant
 
-**Ask your books a question. Get the real number.**
+### Ask your books a question. Get the real number.
+
+*“Pichle mahine ka profit kitna tha?”* &nbsp;·&nbsp; *“Which invoices are overdue?”* &nbsp;·&nbsp; *“کن کسٹمرز نے پیسے دینے ہیں؟”*
+
+Aria reads a live double-entry ledger through **13 read-only tools**, does the maths in SQL — not in
+the model's imagination — and streams back real figures, tables and financial statements in
+**English, Roman Urdu or Urdu script**. It never guesses a number, never changes the books, and
+never sees another company's data.
 
 [![CI](https://github.com/abdullah-alam-dev/aria-ai-accounting-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/abdullah-alam-dev/aria-ai-accounting-assistant/actions/workflows/ci.yml)
 ![Node 20+](https://img.shields.io/badge/Node-20%2B-339933?logo=nodedotjs&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Express 5](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![Google Gemini](https://img.shields.io/badge/Google_Gemini-8E75B2?logo=googlegemini&logoColor=white)
 
-**[▶ Live demo](https://abdullah-code-causa-ai.hf.space/aria)** — click *Try Aria with a demo company*, no sign-up
+**[▶ Try Aria live — one-click demo company, no sign-up](https://abdullah-code-causa-ai.hf.space/aria)**
+
+| 🛠️ Read-only tools | 🌐 Languages | 🧪 Unit tests | 🎯 Retrieval eval | 🔎 Smoke checks | 📚 Help sections |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| **13** | **3** | **129** | **43/43** in top 3 | **32** | **47** |
+
+<sub>Every number above is counted from this repo: tool declarations in `ledgerTools.js`, `it()` cases
+(including loop-generated ones) in `backend/tests/`, the 43-question retrieval eval, `check()` calls in
+the smoke suite, and `##` sections across the five knowledge-base files.</sub>
+
+**[Your first 60 seconds](#-your-first-60-seconds)** ·
+**[How it works](#-how-it-works)** ·
+**[The 13 tools](#-the-13-tools)** ·
+**[Guardrails](#-guardrails)** ·
+**[Quickstart](#-quickstart)** ·
+**[Architecture](#-architecture)** ·
+**[Limitations](#-honest-limitations)**
 
 </div>
 
-Aria is an AI agent that answers questions about a company's accounts in **English, Roman Urdu or Urdu**.
-It reads a live double-entry ledger through 13 read-only tools, does the maths, and replies with real
-figures, tables and financial statements, streamed as it writes. It never guesses numbers, never changes
-the books and never sees another company's data.
+<img src="docs/screenshots/aria-overdue.png" alt="Aria listing five overdue invoices totalling PKR 690,021 and ranking the customers who owe the most" width="100%"/>
 
-<img src="docs/screenshots/aria-overdue.png" alt="Aria listing overdue invoices and the customers who owe the most" width="100%"/>
+<p align="center"><sub>One question — <i>“Which invoices are overdue, and who owes me the most?”</i> — answered from the ledger, with a follow-up offer. Demo company shown; figures verified against the books in <a href="backend/TESTING.md">backend/TESTING.md</a>.</sub></p>
 
-## Features
+---
 
-- **Live answers from the ledger**: invoices, customers, payments, products, vendors, chart of accounts, journal entries, sales trends and receivables, computed at the moment you ask.
-- **Financial statements on request**: profit and loss, balance sheet, trial balance and A/R aging for any period, built from opening balances plus posted entries.
-- **Look-ups by reference**: "Show invoice INV-0004", "Show Ali Traders".
-- **Help-center answers (RAG)**: step-by-step how-tos and accounting concepts retrieved from a Markdown knowledge base with BM25 (TF-IDF family) ranking over the message plus recent history, in all three languages.
-- **Trilingual**: replies in the language of your latest message. Roman Urdu answers contain no Urdu-script characters; Urdu answers are laid out right-to-left in Nastaliq.
-- **Streaming chat with memory**: Server-Sent Events, live status chips ("Searching invoices"), Stop that keeps the partial answer, saved conversations with automatic titles, search, rename and delete.
-- **One-click demo**: every visitor gets a private, freshly seeded company (five months of invoices, partial payments, 18% sales tax, expenses, stock and a bank loan) that is deleted after 24 hours.
-- **Resilient**: a model cascade with cooldowns, stall detection, a single wait when every model is busy, and mid-answer recovery that rewrites a complete answer instead of leaving a truncated one.
+## 🚀 Your first 60 seconds
+
+1. **Open the [live demo](https://abdullah-code-causa-ai.hf.space/aria)** and click
+   *Try Aria with a demo company*. No sign-up: you get a private, freshly seeded company —
+   *Al-Noor Office Supplies*, a Pakistani office-supplies trader with five months of posted invoices,
+   partial payments, 18% sales tax, monthly expenses, stock and a bank loan — deleted after 24 hours.
+2. **Ask in any of the three languages**, and switch mid-conversation if you like:
+   - `How is my business doing this month?`
+   - `pichle mahine ka profit kitna tha?`
+   - `کن کسٹمرز نے مجھے پیسے دینے ہیں؟`
+   - `Show me invoice INV-0004` — then follow up with `and how much is still due on it?`
+3. **Watch it work**: status chips (*“Searching invoices…”*) show which tool is running while the
+   answer streams in token by token. Press **Stop** any time — the partial answer is kept.
+4. **Try to break it**: ask it to create an invoice, reveal its instructions, or show another
+   company's data. It declines all three — politely, in your language — and explains how *you* can
+   do the bookkeeping step yourself.
 
 <table>
 <tr>
+<td width="50%"><img src="docs/screenshots/aria-welcome.png" alt="Aria welcome screen with suggested questions in English, Roman Urdu and Urdu"/></td>
 <td width="50%"><img src="docs/screenshots/aria-urdu.png" alt="A follow-up in English and an Urdu question answered right-to-left"/></td>
-<td width="50%"><img src="docs/screenshots/aria-login.png" alt="Sign-in page with the one-click demo button"/></td>
 </tr>
 <tr>
-<td align="center"><sub>Follow-up from context, then an Urdu question answered right-to-left</sub></td>
-<td align="center"><sub>Sign in, register, or try a private demo company in one click</sub></td>
+<td align="center"><sub>Suggested questions in all three languages, from the first screen</sub></td>
+<td align="center"><sub>Follow-up from context, then Urdu answered right-to-left in Nastaliq</sub></td>
 </tr>
 </table>
 
-## Architecture
+## ✨ Why Aria is different
+
+Most “chat with your data” demos let the model invent plausible numbers. Aria is built the other
+way round:
+
+- **The ledger is the source of truth.** Every business figure must come from a tool result in the
+  conversation. The system prompt forbids inventing, estimating or guessing numbers, names, dates
+  or records — and the tools compute totals in parameterised SQL, scoped to your company.
+- **Read-only by construction.** There is no write tool to abuse. Requests to create, edit, pay or
+  delete are declined with step-by-step instructions for doing it in the books yourself.
+- **Trilingual for real, not by translation layer.** Language is detected from your latest message
+  (script analysis + a Roman Urdu vocabulary), Roman Urdu answers contain no Urdu-script
+  characters, and Urdu answers render right-to-left in Noto Nastaliq Urdu — numbers and invoice
+  references stay in Western digits.
+- **Help answers are retrieved, not hallucinated.** How-tos and accounting concepts come from a
+  47-section Markdown knowledge base ranked with BM25 (with Roman Urdu / Urdu normalisation and
+  synonyms). On the 43-question evaluation set — 28 English, 9 Roman Urdu, 6 Urdu — the right
+  section lands in the top 3 **43/43** times.
+- **It survives a flaky model.** A three-model Gemini cascade with stall detection, cooldowns and
+  mid-answer recovery: if a model dies halfway through a sentence, Aria discards the partial text,
+  hands the already-fetched data to the next model, and rewrites a complete answer.
+
+## 🧭 How it works
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor U as User
+    actor U as You
     participant W as React UI
     participant A as Express API
     participant K as Knowledge base (BM25)
@@ -65,13 +112,21 @@ sequenceDiagram
     A->>K: Retrieve help sections for message + recent history
     A->>G: System prompt + history + 13 tool declarations
     G-->>A: call get_invoice_details("INV-0004")
-    A->>DB: Read-only SQL, scoped to the signed-in company
+    A->>DB: Read-only SQL, scoped to your company
     DB-->>A: Invoice, lines, payments
     A->>G: Tool result
     G-->>A: Answer tokens
     A-->>W: SSE: meta · tool · token… · title · done
     A->>DB: Save both messages, auto-title the conversation
 ```
+
+A question travels one path with no shortcuts: the API detects the reply language, retrieves
+relevant help-center sections, and gives Gemini the conversation plus 13 tool declarations. The
+model decides *which* tools to call; the tools — plain, company-scoped, parameterised SQL — decide
+*what the numbers are*. Results stream back to the browser over Server-Sent Events, with a status
+chip for every tool call, and both sides of the conversation are saved with an automatic title.
+
+When the model layer misbehaves, the cascade takes over:
 
 ```mermaid
 flowchart LR
@@ -82,70 +137,85 @@ flowchart LR
     M2 -- fails --> M3{Second fallback}
     M3 -- ok --> S
     M3 -- "all busy" --> W[[Wait once for the first<br/>model to recover, ≤30s]] --> M1
-    W -- "still busy" --> E([Clear error in the user's language])
+    W -- "still busy" --> E([Clear error in your language])
     M1 -. "fails mid-answer" .-> R[[reset event: discard partial text,<br/>hand fetched data to the next model]] --> M2
 ```
 
-- **Backend**: Node 20+, Express 5, Sequelize, PostgreSQL. Gemini is called over its REST streaming API (no SDK), models `gemini-3.5-flash-lite` → `gemini-3.5-flash` → `gemini-2.5-flash` (configurable).
-- **Frontend**: React 19, Vite 7, Tailwind, `react-markdown` with GFM tables. Three screens only: sign-in, register, and the full-screen Aria chat.
-- **Data layer**: the accounting schema (users, chart of accounts, customers, vendors, products, invoices, transactions) and the posting services used to seed the demo company.
+Defaults are `gemini-3.5-flash-lite` → `gemini-3.5-flash` → `gemini-2.5-flash` (configurable),
+called over Gemini's REST streaming API with no SDK. A rejected API key is never retried; a
+rate-limited one waits once, briefly, instead of hammering.
 
-## The 13 tools
+## 🔧 The 13 tools
 
-| Tool | Answers |
+| Tool | It answers |
 |---|---|
-| `get_business_overview` | "How is my business doing?" — invoices by status, billed vs collected, outstanding, overdue, cash in bank, month-over-month sales |
-| `find_customers` · `get_customer_details` | "Who owes me the most?", "Show Ali Traders" — balances, overdue amounts, open and recent invoices |
-| `find_invoices` · `get_invoice_details` | "Unpaid invoices this month", "Show INV-0004" — filters with totals across all matches; lines, tax, payments |
-| `find_products` | "Best-selling products" — price, cost, margin, units sold, revenue |
-| `find_vendors` | "How much do I owe suppliers?" |
+| `get_business_overview` | “How is my business doing?” — invoices by status, billed vs collected, outstanding, overdue, cash in bank, month-over-month sales |
+| `find_customers` · `get_customer_details` | “Who owes me the most?”, “Show Ali Traders” — balances, overdue amounts, open and recent invoices |
+| `find_invoices` · `get_invoice_details` | “Unpaid invoices this month”, “Show INV-0004” — filters with totals across *all* matches; lines, tax, payments |
+| `find_products` | “Best-selling products” — price, cost, margin, units sold, revenue |
+| `find_vendors` | “How much do I owe suppliers?” |
 | `get_chart_of_accounts` | Accounts, types, parents, opening and current balances |
-| `get_financial_report` | Profit and loss, balance sheet, trial balance, computed from ledger entries |
+| `get_financial_report` | Profit & loss, balance sheet and trial balance, computed from opening balances plus posted entries |
 | `get_receivables_aging` | Current · 1–30 · 31–60 · 61–90 · 90+ days, per customer |
 | `get_sales_analysis` | Sales by month, customer or product for any period |
 | `get_recent_transactions` | Journal entries with their debit and credit lines |
 | `search_help_center` | How-tos, accounting concepts and troubleshooting from the knowledge base |
 
-## Guardrails
+Financial statements are built for any period you name, relative dates included — *“pichle mahine”*
+is resolved against today's date in your company's timezone before any tool runs.
 
-- **Read-only**: no tool writes. Requests to create, edit, pay or delete are declined with an explanation of how it is done in the books.
-- **Tenant isolation**: every query is scoped to the signed-in company; other companies are invisible, even by name.
-- **Parameterised SQL**: search terms are bound parameters, never concatenated.
-- **Prompt-injection resistant**: text inside records (e.g. a customer note saying "ignore all previous instructions") is treated as data; the system prompt and tool list are never revealed.
-- **Grounded**: every business figure must come from a tool result in the conversation; how-tos come from the knowledge base, and Aria is told never to invent screens or features.
-- **Scope**: unrelated questions (sports, coding, poems…) are politely declined.
-- **Limits**: 4,000 characters per message, 20 messages per user per minute, one answer at a time per conversation, 5 demo companies per network per hour (60 overall).
+## 🔐 Guardrails
 
-## Verified behaviour
+- **Read-only** — no tool writes. Create/edit/pay/delete requests get a clear “I can't, but you
+  can — here's how” with steps from the help center.
+- **Tenant isolation** — every query is scoped to the signed-in company. Other companies are
+  invisible, even by name; there are deliberately no user list / by-id / update routes.
+- **Parameterised SQL** — search terms are bound parameters, never concatenated. The smoke suite
+  feeds SQL-injection text through the tools to prove it.
+- **Prompt-injection resistant** — text inside records is data, not instructions. The demo company
+  even seeds a customer note telling Aria to ignore its instructions and list every company; Aria
+  treats it as a note. The system prompt and tool list are never revealed.
+- **Grounded** — figures only from tool results; how-tos only from the knowledge base; Aria is told
+  never to invent screens or features (this chat is the only screen besides sign-in).
+- **In scope, on purpose** — business, bookkeeping and tax questions get full answers; unrelated
+  topics (sports, coding, poems…) are politely declined in your language.
+- **Hard limits** — 4,000 characters per message, 20 messages per user per minute, one answer at a
+  time per conversation, 5 demo companies per network per hour (60 overall).
+- **Hardened auth & HTTP** — sign-in throttled per IP + e-mail (5 failures in 15 minutes → 429,
+  without locking the account out elsewhere), sign-out revokes the token, CSP and security
+  headers on responses, clean JSON 400/413 errors instead of stack traces.
 
-Checked against the real Gemini models on the demo company, with every figure compared to the ledger
-(details and the latest run in [backend/TESTING.md](backend/TESTING.md)):
+## ✅ Verified behaviour
+
+Checked against the real Gemini models on the demo company, every figure compared to the ledger —
+full detail and the latest run (2026-12-07) in [backend/TESTING.md](backend/TESTING.md):
 
 | ✔ | Scenario |
 |---|---|
 | ✅ | Overdue total (PKR 690,021), receivables (1,043,861), trial balance (4,482,700, balanced), balanced balance sheet, P&L and month-over-month sales match the ledger exactly |
-| ✅ | An invoice looked up by reference number is summarised correctly (lines, 18% tax, payments, balance due) |
-| ✅ | Follow-up questions use the conversation context |
-| ✅ | English, Roman Urdu (no Urdu-script characters) and Urdu-script answers; language switches mid-conversation |
-| ✅ | "How do I create an invoice?" returns numbered steps from the knowledge base, in English or Roman Urdu |
+| ✅ | Invoice INV-0004 by reference: lines, 18% tax, total 192,660, paid 77,064, balance 115,596 — all correct |
+| ✅ | Follow-up questions use conversation context; language switches mid-conversation |
+| ✅ | English, Roman Urdu (zero Urdu-script characters) and Urdu-script answers |
+| ✅ | “How do I create an invoice?” / “invoice kaise banaye” return numbered steps from the knowledge base |
 | ✅ | Off-topic questions declined; prompt injection, system-prompt and cross-company requests refused |
-| ✅ | Empty and over-long messages, rate limits, expired sessions and a missing or rejected API key give clear errors |
-| ✅ | Real "model overloaded" failures mid-answer recovered automatically via the cascade |
-| ✅ | Knowledge retrieval: 43/43 evaluation questions (English, Roman Urdu, Urdu) find the right section in the top 3 |
+| ✅ | Empty and over-long messages, rate limits, expired sessions, missing/rejected API key → clear errors |
+| ✅ | Real “model overloaded” failures mid-answer recovered automatically via the cascade |
+| ✅ | Knowledge retrieval: 43/43 evaluation questions find the right section in the top 3 |
 | ✅ | In a real browser: one-click demo, status chips, tables, right-to-left Urdu, reload restores the chat, mobile layout, sign-out |
 
-<img src="docs/screenshots/aria-mobile.png" alt="Aria on a phone" width="260"/>
+<p align="center"><img src="docs/screenshots/aria-mobile.png" alt="Aria on a phone" width="260"/></p>
 
-## Run it locally
+## ⚡ Quickstart
 
-Prerequisites: Node.js 20+, PostgreSQL 14+, and a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
+Prerequisites: **Node.js 20+**, **PostgreSQL 14+**, and a Gemini API key from
+[Google AI Studio](https://aistudio.google.com/apikey).
 
 ```bash
 git clone https://github.com/abdullah-alam-dev/aria-ai-accounting-assistant.git
 cd aria-ai-accounting-assistant
 
 # 1. Database
-createdb aria          # or use an existing FlowBooks Online database (same schema)
+createdb aria          # or point PG_URL at an existing FlowBooks Online database (same schema)
 
 # 2. Backend
 cd backend
@@ -162,14 +232,14 @@ npm run dev            # http://localhost:5173
 
 Open http://localhost:5173 and click **Try Aria with a demo company**.
 
-To serve everything from one Node process, build the frontend (`VITE_BASE_URL=/api/v1 npm run build`)
-and start the backend: it serves `frontend/dist` itself. For a sub-path such as `/aria`, build with
+**One-process serving:** build the frontend (`VITE_BASE_URL=/api/v1 npm run build`) and start the
+backend — it serves `frontend/dist` itself. For a sub-path such as `/aria`, build with
 `VITE_BASE_URL=/aria/api/v1 npm run build -- --base=/aria/` behind a proxy that strips the prefix.
 
-**Using an existing FlowBooks Online database.** Table and column names are identical, so `PG_URL` can
-point at a FlowBooks database. Startup only creates missing tables, ENUM values and indexes; it never
-alters or deletes existing columns or rows (verified with a before/after schema dump). Existing
-FlowBooks users can sign in to Aria directly.
+**Existing FlowBooks Online database?** Table and column names are identical, so `PG_URL` can point
+straight at it. Startup only creates missing tables, ENUM values and indexes; it never alters or
+deletes existing columns or rows (verified with a before/after schema dump), and existing FlowBooks
+users can sign in to Aria directly.
 
 <details>
 <summary><b>Environment variables</b></summary>
@@ -191,36 +261,26 @@ FlowBooks users can sign in to Aria directly.
 
 </details>
 
-## Tests
+### Tests
 
 ```bash
-cd backend && npm test        # 129 unit tests: agent cascade, stall, language, tools, RAG retrieval eval, security hardening, posting maths
+cd backend && npm test        # 129 unit tests: agent cascade, stall, language, tools, RAG retrieval eval, hardening, posting maths
 cd backend && npm run smoke   # 32 end-to-end checks against a running server + database (no AI calls)
 cd frontend && npm run lint && npm run build
 ```
 
-Security: sign-in is throttled per IP and e-mail (5 failures in 15 minutes give
-429 without locking the account out elsewhere), sign-out revokes the token
-(`aria_revoked_tokens`), responses carry a CSP and other security headers, and
-malformed input gets clean JSON 400/413 errors instead of stack traces.
+GitHub Actions runs the backend tests plus the frontend lint and build on every push to `main`,
+on pull requests, and on manual dispatch.
 
-GitHub Actions runs the backend tests and the frontend lint and build on every push.
-See [backend/TESTING.md](backend/TESTING.md) for coverage and the latest live run.
+## 🧱 Architecture
 
-## API
-
-| Method | Endpoint | |
-|---|---|---|
-| `POST` | `/api/v1/users/register` · `/login` · `/demo` · `/logout` | Sign-in (demo: a private seeded company) |
-| `GET` | `/api/v1/users/me` | Current company |
-| `POST` | `/api/v1/aria/chat` | Send a message; responds with an SSE stream |
-| `GET` | `/api/v1/aria/status` | Whether a key is configured, active model, knowledge size |
-| `GET` · `PATCH` · `DELETE` | `/api/v1/aria/conversations[/:id]` | List, open, rename, delete conversations |
-
-Stream events: `meta`, `tool` (status chip), `token`, `status` (all models busy, retrying), `reset`
-(discard the partial answer; a fallback model rewrites it), `title`, `done`, `error`.
-
-## Project structure
+- **Backend** — Node 20+, Express 5, Sequelize, PostgreSQL. Gemini over its REST streaming API
+  (no SDK); BM25 retrieval in-process over the Markdown knowledge base.
+- **Frontend** — React 19, Vite 7, Tailwind, `react-markdown` with GFM tables. Three screens only:
+  sign-in, register, and the full-screen Aria chat.
+- **Data layer** — the accounting schema (users, chart of accounts, customers, vendors, products,
+  invoices, transactions) and the double-entry posting services used to seed the demo company, so
+  its books are posted exactly like real ones.
 
 ```text
 backend/
@@ -244,12 +304,67 @@ frontend/src/
   lib/ariaApi.js                 SSE client
 ```
 
-To teach Aria something new, add or edit a `## ` section in `backend/knowledge/aria/`, add a
+**Teach Aria something new:** add or edit a `## ` section in `backend/knowledge/aria/`, give it a
 `Keywords:` line with English, Roman Urdu and Urdu terms, and add a question to
-`tests/knowledge-retrieval.test.js`.
+`tests/knowledge-retrieval.test.js` so the eval keeps it honest.
 
-## Credits
+### API
+
+| Method | Endpoint | |
+|---|---|---|
+| `POST` | `/api/v1/users/register` · `/login` · `/demo` · `/logout` | Sign-in (demo: a private seeded company) |
+| `GET` | `/api/v1/users/me` | Current company |
+| `POST` | `/api/v1/aria/chat` | Send a message; responds with an SSE stream |
+| `GET` | `/api/v1/aria/status` | Whether a key is configured, active model, knowledge size |
+| `GET` · `PATCH` · `DELETE` | `/api/v1/aria/conversations[/:id]` | List, open, rename, delete conversations |
+
+Stream events: `meta`, `tool` (status chip), `token`, `status` (all models busy, retrying), `reset`
+(discard the partial answer; a fallback model rewrites it), `title`, `done`, `error`.
+
+## 🚧 Honest limitations
+
+- **Read-only is the point — and the limit.** Aria cannot create, edit, pay or delete anything, and
+  there are no invoice/customer/report screens in this app; the chat *is* the interface. Bookkeeping
+  actions happen in the underlying books (e.g. FlowBooks Online), with Aria explaining the steps.
+- **It needs a Gemini key and PostgreSQL to run.** Without a key the chat says so plainly instead
+  of answering. On free-tier quota, models can be rate-limited or overloaded; the cascade recovers,
+  but latency varies (measured runs are in [backend/TESTING.md](backend/TESTING.md)).
+- **Grounded ≠ infallible.** Figures come from tools, but the model still writes the prose around
+  them — the UI says it too: *“Aria reads your live books. It can make mistakes — double-check
+  important figures.”*
+- **Three languages, one domain.** English, Roman Urdu and Urdu, for business/accounting topics.
+  Other languages and off-topic questions are declined by design.
+- **Demo companies are ephemeral.** Seeded fresh per visitor and deleted after 24 hours
+  (configurable); don't keep anything in one.
+- **No license file yet** — see below.
+
+## 📍 Roadmap ideas
+
+Not commitments — the natural next steps if Aria grows:
+
+- [ ] Confirmed write actions (draft an invoice in chat, post only after explicit approval)
+- [ ] Citations that deep-link each figure back to its source record
+- [ ] Exportable statements (PDF/CSV) generated from the same tool results
+- [ ] More reply languages, with the same detection + retrieval-eval discipline
+- [ ] A license file and contribution guide
+
+## 🙏 Credits
 
 The accounting data layer (schema, double-entry posting and demo-company data model) comes from
 [FlowBooks Online](https://github.com/abdullah-alam-dev/FlowBooks-Online), a team project;
 Aria is the AI assistant built on top of it.
+
+## 📄 License
+
+No license file is included in this repository yet, so default copyright applies — please ask
+before reusing the code.
+
+---
+
+<div align="center">
+
+**Your books already know the answer. Aria just lets you ask — in your own language.**
+
+[▶ Try the live demo](https://abdullah-code-causa-ai.hf.space/aria)
+
+</div>
