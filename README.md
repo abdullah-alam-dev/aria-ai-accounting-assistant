@@ -15,7 +15,7 @@ statements in **English, Roman Urdu or Urdu script**. She never guesses a number
 the books, and never sees another company's data.
 
 [![CI](https://github.com/abdullah-alam-dev/aria-ai-accounting-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/abdullah-alam-dev/aria-ai-accounting-assistant/actions/workflows/ci.yml)
-![Node 20+](https://img.shields.io/badge/Node-20%2B-339933?logo=nodedotjs&logoColor=white)
+![Node 20.19+](https://img.shields.io/badge/Node-20.19%2B-339933?logo=nodedotjs&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Express 5](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
@@ -227,7 +227,7 @@ full detail and the latest run (2026-12-07) in [backend/TESTING.md](backend/TEST
 
 ## ⚡ Quickstart
 
-Prerequisites: **Node.js 20+**, **PostgreSQL 14+**, and a Gemini API key from
+Prerequisites: **Node.js 20.19+** (Vite 7), **PostgreSQL 14+**, and a Gemini API key from
 [Google AI Studio](https://aistudio.google.com/apikey).
 
 ```bash
